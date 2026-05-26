@@ -1,0 +1,39 @@
+# Environment & secrets
+.env
+*.env
+.env.*
+
+# Python packages / virtual envs
+.packages/
+.venv/
+.venv2/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Distribution / build
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Playwright browsers
+playwright-browsers/

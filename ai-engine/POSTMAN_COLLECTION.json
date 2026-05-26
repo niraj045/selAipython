@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "AI Test Automation - Full Integration",
+    "description": "Complete Postman collection for testing Python AI Engine and Java Integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Python AI Engine",
+      "item": [
+        {
+          "name": "Generate Tests - Google Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.google.com\",\n  \"context\": {\n    \"browser\": \"chrome\",\n    \"testType\": \"smoke\"\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/generate-tests",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "generate-tests"
+              ]
+            },
+            "description": "Test the Python AI Engine directly. This endpoint analyzes a URL and returns AI-generated test steps."
+          }
+        },
+        {
+          "name": "Generate Tests - Login Page",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com/login\",\n  \"context\": {\n    \"browser\": \"chrome\",\n    \"testType\": \"functional\"\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/generate-tests",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "generate-tests"
+              ]
+            },
+            "description": "Example for testing a login page"
+          }
+        }
+      ],
+      "description": "Test the Python AI Engine (Port 5000) directly"
+    },
+    {
+      "name": "Java Orchestrator",
+      "item": [
+        {
+          "name": "Create Test Run - Full Flow",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": 1,\n  \"url\": \"https://www.google.com\",\n  \"browser\": \"chrome\",\n  \"testType\": \"smoke\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/test-runs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "test-runs"
+              ]
+            },
+            "description": "Trigger the full flow: Java → Python AI Engine → Selenium Execution. Watch your browser open and execute the test automatically!"
+          }
+        },
+        {
+          "name": "Get Test Run Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8082/api/test-runs/:id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "test-runs",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Test Run ID returned from Create Test Run"
+                }
+              ]
+            },
+            "description": "Check the status of a test run"
+          }
+        }
+      ],
+      "description": "Test the Java Orchestrator Service (Port 8082)"
+    },
+    {
+      "name": "Health Checks",
+      "item": [
+        {
+          "name": "Python AI Engine - Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/docs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "docs"
+              ]
+            },
+            "description": "Check if Python AI Engine is running (opens Swagger UI)"
+          }
+        },
+        {
+          "name": "Java Orchestrator - Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8082/actuator/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "actuator",
+                "health"
+              ]
+            },
+            "description": "Check if Java Orchestrator is running"
+          }
+        },
+        {
+          "name": "Java Execution - Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/actuator/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "actuator",
+                "health"
+              ]
+            },
+            "description": "Check if Java Execution Service is running"
+          }
+        }
+      ],
+      "description": "Health check endpoints for all services"
+    }
+  ]
+}
